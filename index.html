@@ -44,7 +44,7 @@ function useBomb(){if(!running||over||bombs<=0)return;let n=0;for(const b of B){
 document.getElementById('bomb').onclick=useBomb;
 function drop(){if(over||cool>0)return;const r=PL[cur].r;const x=Math.max(r+3,Math.min(360-r-3,aimX));B.push({x,y:30+r*0,vx:0,vy:0,l:cur,r,age:0,id:Math.random()});cur=next;next=rl();cool=.45;drops++;beep(300,.08,'triangle',.05)}
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-BX)/SC,(e.clientY-r.top-BY)/SC]}
-cv.addEventListener('pointerdown',e=>{if(!running||over)return;const[x]=pos(e);aimX=x;cv.setPointerCapture(e.pointerId);cv._d=1});
+cv.addEventListener('pointerdown',e=>{if(!running||over)return;const[x]=pos(e);aimX=x;try{cv.setPointerCapture(e.pointerId)}catch(err){}cv._d=1});
 cv.addEventListener('pointermove',e=>{if(!running||over)return;if(cv._d){aimX=pos(e)[0]}});
 cv.addEventListener('pointerup',e=>{if(!cv._d)return;cv._d=0;drop()});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')aimX-=12;if(e.key==='ArrowRight')aimX+=12;if(e.key===' ')drop()});
